@@ -1,0 +1,33 @@
+[project]
+name = "mp-conversion-profile"
+version = "0.1.0"
+description = "Materials Project conversion electrode profile calculator"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.14"
+dependencies = [
+    "matplotlib>=3.10.9",
+    "mp-api>=0.46.2",
+    "pymatgen>=2026.5.4",
+]
+
+[project.scripts]
+mp-conversion-profile = "mp_conversion_profile.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+    "pytest-cov>=7.1.0",
+]
+
+[tool.pytest.ini_options]
+addopts = [
+    "--cov=mp_conversion_profile",
+    "--cov-report=term-missing",
+    "--cov-fail-under=80",
+]
+testpaths = ["tests"]
